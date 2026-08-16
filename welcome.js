@@ -1,4 +1,4 @@
-// Cleaned Authentication Check
+
 if (localStorage.getItem('isLoggedIn') !== 'true') {
   window.location.href = "POS.html";
 }
@@ -9,7 +9,7 @@ document.querySelector('.logout-icon').addEventListener('click', function () {
   window.location.href = "POS.html";
 });
 
-// Search Logic Tracking
+
 const searchBar = document.getElementById("searchBar");
 const items = document.querySelectorAll(".main1");
 const searchMessage = document.getElementById("searchMessage");
@@ -21,7 +21,7 @@ searchBar.addEventListener("keyup", function () {
   items.forEach(function (item) {
     const name = item.dataset.name.toLowerCase();
     if (value === "" || name.includes(value)) {
-      item.style.display = "block"; // Or flex depending on layout
+    
       if (value !== "") found = true;
     } else {
       item.style.display = "none";
@@ -35,7 +35,7 @@ searchBar.addEventListener("keyup", function () {
 
 document.getElementById("searchForm").addEventListener("submit", function (e) { e.preventDefault(); });
 
-// Complete Cart Operations Management
+
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 function saveCart() {
@@ -100,19 +100,18 @@ document.getElementById("cartItemsContainer").addEventListener("click", function
   renderCart();
 });
 
-// UPGRADED CHECKOUT WITH UNIQUE ID AND PAYMENT OPTION METHOD
 document.getElementById("checkoutBtn").addEventListener("click", function () {
   if (cart.length === 0) {
     alert("Cart is empty!");
     return;
   }
 
-  // Get selected payment radio value choice
+ 
   const paymentMethod = document.querySelector('input[name="paymentType"]:checked').value;
   const orders = JSON.parse(localStorage.getItem('orders')) || [];
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   
-  // Construct precise history entity receipt details
+  
   orders.push({
     orderId: "SN-" + Math.floor(100000 + Math.random() * 900000),
     items: cart,
@@ -128,3 +127,70 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
 });
 
 renderCart();
+// 1. Listen for changes on payment methods to toggle the fields visibility
+document.querySelectorAll('input[name="paymentType"]').forEach(function(radio) {
+radio.addEventListener('change', function() {
+const cardContainer = document.getElementById('cardDetailsContainer');
+if (this.value === 'Card') {
+cardContainer.style.display = 'block';
+} else {
+cardContainer.style.display = 'none';
+// Clear inputs if they switch back to cash
+document.getElementById('cardNumber').value = '';
+document.getElementById('cardExpiry').value = '';
+document.getElementById('cardCvv').value = '';
+}
+});
+}); 
+
+// 2. Updated Checkout Event Listener with Validation
+document.getElementById('checkoutBtn').addEventListener('click', function () {
+if (cart.length === 0) {
+alert('Cart is empty!');
+return;
+} 
+
+const paymentMethod = document.querySelector('input[name="paymentType"]:checked').value;
+let cardInfo = null; 
+
+// Validate card details if "Card" is selected
+if (paymentMethod === 'Card') {
+const cardNumber = document.getElementById('cardNumber').value.trim();
+const cardExpiry = document.getElementById('cardExpiry').value.trim();
+const cardCvv = document.getElementById('cardCvv').value.trim(); 
+
+if (!cardNumber || !cardExpiry || !cardCvv) {
+alert('Please fill out all card details before checking out!');
+return;
+}
+
+// Mask card number for security before saving (shows only last 4 digits)
+cardInfo = {
+cardNumber: "**** **** **** " + cardNumber.slice(-4),
+cardExpiry: cardExpiry
+};
+
+} 
+
+const orders = JSON.parse(localStorage.getItem('orders')) || [];
+const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0); 
+
+// Push new order with optional card data tracking
+orders.push({
+orderId: "SN-" + Math.floor(100000 + Math.random() * 900000),
+items: cart,
+total: total,
+paymentMethod: paymentMethod,
+cardDetails: cardInfo, // Will be null for Cash, or contain masked data for Card
+date: new Date().toLocaleString()
+}); 
+
+localStorage.setItem('orders', JSON.stringify(orders));
+cart = [];
+renderCart(); 
+
+// Reset card container display view after order placement
+document.getElementById('cardDetailsContainer').style.display = 'none'; 
+
+alert('Order placed successfully via ' + paymentMethod + '!');
+});

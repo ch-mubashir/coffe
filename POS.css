@@ -452,3 +452,49 @@ body {
   background: linear-gradient(45deg, #4f1919, #ff3333);
   color: #fff;
 }
+#clearHistoryBtn {
+  background: rgb(255, 153, 0);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+#clearHistoryBtn:hover {
+  background: #c0392b;
+}
+.cardDetailsContainer {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #e43232;
+  border-radius: 8px;
+  background-color: #e92222;
+  text-align: left;
+  
+}
+#cardExpiry {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ec1a1a;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#cardCvv {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #f11818;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#Card {
+  margin-bottom: 15px;
+  border: #c51515;
+}

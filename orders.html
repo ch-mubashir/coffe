@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <title>Sip & Spin - Orders History</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="POS.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cloudflare.com" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="POS.ico" type="image/x-icon">
-    
 </head>
 <body>
 
   <div class="sidebar">
     <h2 class="text">Sip&Spin</h2>
-    <img src="sidebar.jpg" alt="">
+    <img src="sidebar.jpg" alt="Logo">
     <ul class="sidebar-menu">
       <li><a href="welcome.html">Home</a></li>
       <li class="active"><a href="orders.html">Orders History</a></li>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+
+  <button id="clearHistoryBtn" > Clear History </button>
+  
+  </button>
+</div>
+
     </ul>
 
     <ul class="logout">
@@ -26,7 +33,28 @@
     </ul>
   </div>
 
- 
+  <div class="content" style="margin-left: 260px; padding: 40px; font-family: 'Poppins', sans-serif;">
+    
+    <h1 style="color: #2c3e50; margin-bottom: 25px;">Orders History</h1>
+    
+    <table id="ordersTable" style="width:100%; border-collapse: collapse; text-align: left; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+      <thead>
+        <tr style="background: #2c3e50; color: #fff;">
+          <th style="padding:15px;">Order ID</th>
+          <th style="padding:15px;">Date & Time</th>
+          <th style="padding:15px;">Items Ordered</th>
+          <th style="padding:15px;">Payment Type</th>
+          <th style="padding:15px;">Total Price</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTableBody">
+  
+      </tbody>
+    </table>
+
+    
+    <div id="emptyMessage"></div>
+  </div>
 
   <script src="orders.js"></script>
 </body>
