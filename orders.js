@@ -1,4 +1,3 @@
-
 if (localStorage.getItem('isLoggedIn') !== 'true') {
   window.location.href = "POS.html";
 }
@@ -13,51 +12,50 @@ function renderOrderHistory() {
 
   const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
-
   if (orders.length === 0) {
     if (tableElement) tableElement.style.display = "none";
     if (clearBtn) clearBtn.style.display = "none"; 
     if (emptyMessage) {
+      // Clean HTML using the new CSS classes
       emptyMessage.innerHTML = `
-        <div style="text-align:center; padding:50px; background:#fff; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05); font-family: 'Poppins', sans-serif;">
-          <i class="fas fa-history" style="font-size: 48px; color: #ccc; margin-bottom:15px;"></i>
-          <p style="color:#7f8c8d; font-size:16px; margin:0;">No orders placed yet.</p>
+        <div class="order-history-empty">
+          <i class="fas fa-history"></i>
+          <p>No orders placed yet.</p>
         </div>`;
     }
     return;
   }
 
-  
   tableBody.innerHTML = "";
   if (tableElement) tableElement.style.display = "table";
+  if (clearBtn) tableElement.style.display = "table"; // Keeps visibility logic consistent
   if (clearBtn) clearBtn.style.display = "flex";
   if (emptyMessage) emptyMessage.innerHTML = "";
 
-  
-  [...orders].reverse().forEach(function (order) {
+  [...orders].reverse().forEach(function (order)
+  //mistake 
+  {
     let itemsSummary = order.items.map(item => `${item.name} (${item.qty}x)`).join(", ");
     
     const displayId = order.orderId ? order.orderId : "SN-" + Math.floor(100000 + Math.random() * 900000);
     const displayPayment = order.paymentMethod ? order.paymentMethod : "Cash";
 
     const row = document.createElement("tr");
-    row.style.borderBottom = "1px solid #eee";
     
+    // Clean innerHTML mapping directly to CSS classes
     row.innerHTML = `
-      <td style="padding:15px; font-weight:bold; color:#e67e22;">#${displayId}</td>
-      <td style="padding:15px; color:#555; font-size:14px;">${order.date}</td>
-      <td style="padding:15px; color:#333; max-width:320px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${itemsSummary}">${itemsSummary}</td>
-      <td style="padding:15px;"><span style="background:#e1f5fe; color:#0288d1; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:bold;">${displayPayment}</span></td>
-      <td style="padding:15px; font-weight:bold; color:#27ae60;">Rs. ${order.total}</td>
+      <td class="order-id">#${displayId}</td>
+      <td class="order-date">${order.date}</td>
+      <td class="order-items" title="${itemsSummary}">${itemsSummary}</td>
+      <td><span class="payment-badge">${displayPayment}</span></td>
+      <td class="order-total">Rs. ${order.total}</td>
     `;
     
     tableBody.appendChild(row);
   });
 }
 
-
 document.addEventListener("DOMContentLoaded", function() {
-
   const logoutIcon = document.querySelector('.logout-icon');
   if (logoutIcon) {
     logoutIcon.addEventListener('click', function () {
@@ -70,16 +68,13 @@ document.addEventListener("DOMContentLoaded", function() {
   const clearBtn = document.getElementById("clearHistoryBtn");
   if (clearBtn) {
     clearBtn.addEventListener("click", function() {
-      
-      const confirmClear = confirm("Are you sure you want to permanently delete all order history? This cannot be undone.");
-      
+      const confirmClear = confirm("Are you sure you want to permanently delete all order history?");
       if (confirmClear) {
-        localStorage.removeItem('orders'); // Wipes orders database array collection key
-        renderOrderHistory(); // Updates UI immediately without hard reloading the webpage document
+        localStorage.removeItem('orders'); 
+        renderOrderHistory(); 
       }
     });
   }
-
 
   renderOrderHistory();
 });

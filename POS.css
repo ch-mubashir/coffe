@@ -476,7 +476,7 @@ body {
   padding: 15px;
   border: 1px solid #e43232;
   border-radius: 8px;
-  background-color: #e92222;
+  background-color: #fcfcfc;
   text-align: left;
   
 }
@@ -490,11 +490,7 @@ body {
 #cardCvv {
   width: 100%;
   padding: 8px;
-  border: 1px solid #f11818;
+  border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 14px;
-}
-#Card {
-  margin-bottom: 15px;
-  border: #c51515;
 }
