@@ -124,11 +124,12 @@ body {
 
 
 .content1 {
-  display: flex;
-  
   margin-left: 270px;
-  margin-right: 360px;
-  padding: 15px;
+  margin-right: 360px; 
+  padding: 20px 20px 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .menu {
@@ -352,7 +353,7 @@ body {
 }
 
 .qty-btn:hover {
-  background:linear-gradient(45deg, #4f1919, #ff3333);;
+  background:linear-gradient(45deg, #4f1919, #ff3333);
 }
 
 .cart-total {
@@ -457,12 +458,14 @@ body {
   color: white;
   border: none;
   padding: 10px 20px;
+  margin: 10px auto;
   font-family: 'Poppins', sans-serif;
   font-weight: bold;
   border-radius: 6px;
   cursor: pointer;
   display: flex;
-  
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 8px;
   transition: background 0.2s;
@@ -494,3 +497,130 @@ body {
   border-radius: 4px;
   font-size: 14px;
 }
+.remove-btn {
+  background:  rgb(255, 153, 0);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.remove-btn:hover {
+  background:linear-gradient(45deg, #4f1919, #ff3333); 
+}
+.menu {
+  position: relative;
+  width: 120px;
+  height: 50px;
+  background: #222;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px; 
+   transition: transform 0.2s ease-in-out;
+}
+.menu:hover {
+  background: linear-gradient(45deg, #4f1919, #ff3333);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  
+  cursor: pointer;
+  transform: scale(1.05);
+}
+.addc{
+  background: rgb(255, 153, 0);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.addc:hover {
+  background:linear-gradient(45deg, #4f1919, #ff3333); 
+} 
+.fas fa-history {
+  font-size: 18px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+.order-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #333333;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 153, 0, 0.4);
+}
+.no-orders-text {
+  font-size: 16px;
+  
+  margin-top: 10px;
+}
+.orderhistory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgb(255, 153, 0);
+}
+   #ordersTable th, #ordersTable td {
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        #ordersTable th:last-child, #ordersTable td:last-child {
+            border-right: none; 
+        }
+        #ordersTable tbody td {
+            border-bottom: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .content {
+  margin-left: 270px;
+  margin-right: 360px;
+  padding: 20px 20px 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.modal
+ { 
+  position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:1000;
+ }
+.modal-content 
+{
+   background:#fff; padding:20px; border-radius:10px; width:300px; 
+  }
+.payment-options
+ {
+  
+  display:flex; gap:10px;
+ }
+.pay-btn {
+   padding:10px; background:rgb(255,153,0); border:none; color:#fff; cursor:pointer; border-radius:5px; 
+  }
+#cardForm input
+
+{
+   width:100%; margin:5px 0; padding:8px; 
+  }
+.close-btn 
+{ 
+  float:right; font-size:24px; cursor:pointer;
+ }
+    

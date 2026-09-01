@@ -12,29 +12,34 @@ function renderOrderHistory() {
 
   const orders = JSON.parse(localStorage.getItem('orders')) || [];
 
+  // Empty State Logic
   if (orders.length === 0) {
     if (tableElement) tableElement.style.display = "none";
     if (clearBtn) clearBtn.style.display = "none"; 
+    
     if (emptyMessage) {
-      // Clean HTML using the new CSS classes
+      emptyMessage.style.display = "block"; // Explicitly reveal the container text block
       emptyMessage.innerHTML = `
-        <div class="order-history-empty">
-          <i class="fas fa-history"></i>
-          <p>No orders placed yet.</p>
+        <div class="order-history-empty" style="text-align: center;">
+          <i class="fas fa-history" style="font-size: 2em; color: #bdc3c7; margin-bottom: 10px; display: block;"></i>
+          <p class="no-orders-text" style="margin: 0; font-weight: 500;">No orders placed yet</p>
         </div>`;
     }
     return;
   }
 
+  // Active History Presentation Grid Logic
   tableBody.innerHTML = "";
   if (tableElement) tableElement.style.display = "table";
-  if (clearBtn) tableElement.style.display = "table"; // Keeps visibility logic consistent
-  if (clearBtn) clearBtn.style.display = "flex";
-  if (emptyMessage) emptyMessage.innerHTML = "";
+  if (clearBtn) clearBtn.style.display = "block"; // Fixed the redundant table visibility assignment bug
+  
+  if (emptyMessage) {
+    emptyMessage.innerHTML = "";
+    emptyMessage.style.display = "none"; // Hide empty container framework to save clean borders layout
+  }
 
-  [...orders].reverse().forEach(function (order)
-  //mistake 
-  {
+  // Injecting grid data collection sets
+  [...orders].reverse().forEach(function (order) {
     let itemsSummary = order.items.map(item => `${item.name} (${item.qty}x)`).join(", ");
     
     const displayId = order.orderId ? order.orderId : "SN-" + Math.floor(100000 + Math.random() * 900000);
@@ -42,19 +47,19 @@ function renderOrderHistory() {
 
     const row = document.createElement("tr");
     
-    // Clean innerHTML mapping directly to CSS classes
+    // Explicit padding overrides matching your updated HTML inline style constraints
     row.innerHTML = `
-      <td class="order-id">#${displayId}</td>
-      <td class="order-date">${order.date}</td>
-      <td class="order-items" title="${itemsSummary}">${itemsSummary}</td>
-      <td><span class="payment-badge">${displayPayment}</span></td>
-      <td class="order-total">Rs. ${order.total}</td>
+      <td class="order-id" style="padding: 16px;">#${displayId}</td>
+      <td class="order-date" style="padding: 16px;">${order.date}</td>
+      <td class="order-items" style="padding: 16px;" title="${itemsSummary}">${itemsSummary}</td>
+      <td style="padding: 16px;"><span class="payment-badge">${displayPayment}</span></td>
+      <td class="order-total" style="padding: 16px; font-weight: bold; color: #2c3e50;">Rs. ${order.total}</td>
     `;
     
     tableBody.appendChild(row);
   });
 }
-
+// Function to bind event listeners for checkout and payment modal//
 document.addEventListener("DOMContentLoaded", function() {
   const logoutIcon = document.querySelector('.logout-icon');
   if (logoutIcon) {

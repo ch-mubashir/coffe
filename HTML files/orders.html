@@ -1,0 +1,60 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Sip & Spin - Orders History</title> 
+    <link rel="preconnect" href="https://googleapis.com"> 
+    <link rel="preconnect" href="https://gstatic.com" crossorigin> 
+    <link href="https://googleapis.com/css2?family=Poppins:ital,wght=0,400;0,700;1,700&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="../CSS files/POS.css"> 
+    <link rel="icon" href="../Pictures/POS.ico" type="image/x-icon"> 
+   
+</head> 
+<body> 
+    <!-- Side bar-->
+    <div class="sidebar"> 
+        <h2 class="text">Sip&Spin</h2> 
+        <img src="../Pictures/sidebar.jpg" alt="Logo"> 
+        <ul class="sidebar-menu"> 
+            <li><a href="../HTML files/welcome.html">Home</a></li> 
+            <li class="active"><a href="../HTML files/orders.html">Orders History</a></li> 
+            <!-- Button returned to its exact original location inside the menu layout -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; margin-bottom: 25px; padding: 0 15px;"> 
+                <button id="clearHistoryBtn">Clear History</button> 
+            </div> 
+        </ul> 
+        <ul class="logout"> 
+            <li>
+                <a href="#"><img class="logout-icon" src="../Pictures/logout.png" alt="logout"></a> 
+                <p>Logout</p>
+            </li> 
+        </ul> 
+    </div> 
+
+   <div class="content" style="margin-left: 250px; padding: 20px; font-family: 'Poppins', sans-serif;">
+        
+        <h1 class="orderhistory" style="color: #2c3e50; margin-bottom: 25px;">Orders History</h1> 
+
+        <div class="table-container" style="background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e0e0e0; width: 100%;">
+            <table id="ordersTable" style="width: 100%; border-collapse: collapse; text-align: left;"> 
+                <thead> 
+                    <tr style="background: #2c3e50; color: #fff;"> 
+                        <th style="padding: 18px; width: 20%;">Order ID</th> 
+                        <th style="padding: 18px; width: 20%;">Date & Time</th> 
+                        <th style="padding: 18px; width: 20%;">Items Ordered</th> 
+                        <th style="padding: 18px; width: 20%;">Payment Type</th> 
+                        <th style="padding: 18px; width: 20%;">Total Price</th> 
+                    </tr> 
+                </thead> 
+                <tbody id="ordersTableBody"> 
+                   
+                </tbody> 
+            </table> 
+            <!-- Cleaned up empty state block -->
+            <div id="emptyMessage" style="text-align: center; padding: 50px; color: #7f8c8d; display: none; font-size: 1.1em; font-weight: 500;">No orders placed yet</div> 
+        </div>
+    </div> 
+
+    <script src="../JS files/orders.js"></script> 
+</body> 
+</html>
